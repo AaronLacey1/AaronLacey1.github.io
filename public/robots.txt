@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aaronlacey1.github.io/sitemap-index.xml
+Sitemap: https://aaronlacey.com/sitemap-index.xml

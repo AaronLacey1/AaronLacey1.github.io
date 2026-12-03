@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Change `site` to your custom domain (e.g. https://aaronlacey.com) when you have one.
+// Live custom domain.
 export default defineConfig({
-  site: 'https://aaronlacey1.github.io',
+  site: 'https://aaronlacey.com',
   integrations: [sitemap()],
 });
