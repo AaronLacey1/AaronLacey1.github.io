@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+---
+<Base>
+  <div class="hero"><div class="wrap">
+    <span class="eyebrow"><Icon name="leaf" size={18} /> {site.role} · {site.company}</span>
+    <h1>{site.tagline}</h1>
+    <p class="lead">Strategy, marketing and technology, explained clearly, for agents, teams and brokers ready to grow.</p>
+    <div class="row">
+      <a class="btn" href={site.calendly}><Icon name="calendar" size={20} /> Book a conversation</a>
+      <a class="btn ghost" href="#about">About me</a>
+    </div>
+  </div></div>
+
+  <section id="about">
+    <h2>About Aaron</h2>
+    <div class="prose">{site.bio.map((p) => <p>{p}</p>)}</div>
+  </section>
+
+  <section id="what">
+    <h2>What I do</h2>
+    <div class="grid">
+      {site.services.map((s) => (
+        <div class="card"><Icon name={s.icon} size={32} /><h3>{s.title}</h3><p>{s.text}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <div class="band"><section id="speaking">
+    <h2>Speaking &amp; appearances</h2>
+    <div class="grid">
+      {site.talks.map((t) => (
+        <a class="card talk" href={t.url}><small>{t.type} · {t.date}</small><h3>{t.title}</h3><p>{t.event}</p></a>
+      ))}
+    </div>
+    <div class="row"><a class="btn ghost" style="color:#fff;border-color:#fff" href={site.calendly}>Invite me to speak</a></div>
+  </section></div>
+
+  <section id="follow">
+    <h2>Follow along</h2>
+    <div class="socials">
+      {site.socials.map((s) => <a href={s.url} rel="me noopener"><Icon name={s.icon} size={20} /> {s.name}</a>)}
+    </div>
+  </section>
+
+  <section id="blog-latest">
+    <h2>Latest writing</h2>
+    {posts.map((p) => (
+      <a class="post" href={`/blog/${p.id}/`}><time datetime={p.data.date.toISOString()}>{p.data.date.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}</time><h3>{p.data.title}</h3><p>{p.data.description}</p></a>
+    ))}
+    <p><a href="/blog/">All posts →</a></p>
+  </section>
+
+  <div class="band"><section id="connect">
+    <h2>Let’s connect</h2>
+    <p class="lead">The easiest way to start is a short conversation. Pick a time that works for you.</p>
+    <div class="row">
+      <a class="btn" style="background:#fff;color:var(--forest)" href={site.calendly}><Icon name="calendar" size={20} /> Book on Calendly</a>
+      <a class="btn ghost" style="color:#fff;border-color:#fff" href={`mailto:${site.email}`}><Icon name="mail" size={20} /> Email me</a>
+    </div>
+  </section></div>
+</Base>

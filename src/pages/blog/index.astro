@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Blog" description="Practical ideas on marketing, technology and AI for real estate professionals.">
+  <section><h1>Blog</h1>
+    {posts.map((p) => (
+      <a class="post" href={`/blog/${p.id}/`}><time datetime={p.data.date.toISOString()}>{p.data.date.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}</time><h3>{p.data.title}</h3><p>{p.data.description}</p></a>
+    ))}
+  </section>
+</Base>
