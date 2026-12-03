@@ -12,9 +12,11 @@ export const site = {
     'I’m a teacher at heart. I believe the best growth comes from clarity first, then simple systems, then consistent action.',
   ],
   calendly: 'https://calendly.com/aaronlacey',
+  // Where the "Connect" buttons go. Placeholder until the real Jotform link is ready.
+  connect: 'https://www.jotform.com',
   email: 'calendly@aaronlacey.com',
   socials: [
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/aaronlacey', icon: 'linkedin' },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/aaronlacey/', icon: 'linkedin' },
     { name: 'Instagram', url: 'https://www.instagram.com/aaronzona', icon: 'instagram' },
     { name: 'YouTube', url: 'https://www.youtube.com/@aaronlacey', icon: 'youtube' },
     { name: 'Facebook', url: 'https://www.facebook.com/aaronlacey', icon: 'facebook' },
@@ -26,6 +28,7 @@ export const site = {
     { title: 'Speaking & Training', icon: 'mic', text: 'Practical talks and workshops for offices, teams and industry events.' },
   ],
   // Add one entry per engagement. Newest first.
+  speakingHighlights: 'https://www.instagram.com/stories/highlights/17909554106469427/',
   talks: [
     {
       title: 'What the Heck Is a Growth Architect?',
