@@ -72,7 +72,7 @@ const ld = {
     <script>
       const dlg = document.getElementById('connect-modal') as HTMLDialogElement | null;
       if (dlg && typeof dlg.showModal === 'function') {
-        document.querySelectorAll('[data-open-form]').forEach((a) =>
+        document.querySelectorAll('[data-open-form], a[href="/connect/"]').forEach((a) =>
           a.addEventListener('click', (e) => {
             e.preventDefault();
             dlg.showModal();
