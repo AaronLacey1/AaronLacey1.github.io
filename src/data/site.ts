@@ -14,22 +14,9 @@ export const site = {
   calendly: 'https://calendly.com/aaronlacey',
   // The "Connect" buttons open the form pop-up (or this page if JavaScript is off).
   connect: '/connect/',
-  // Submissions are sent to the Google Form below, so responses keep landing in its spreadsheet.
   form: {
-    // Paste your Formspree address here (looks like https://formspree.io/f/abcdwxyz) to switch it on.
-    // While empty, the form sends only to the Google Form spreadsheet below.
+    // Submissions are processed by Formspree, which emails them to you.
     formspree: 'https://formspree.io/f/xdeznjzp',
-    // When true, each submission is also copied into the Google Form spreadsheet.
-    alsoGoogleSheet: true,
-    action: 'https://docs.google.com/forms/d/e/1FAIpQLSc0bQ1X6JX5YWbp0kBKV6cS6Xw_TPipsWa9F5KEvPxO-4yCqQ/formResponse',
-    entries: {
-      name: 'entry.1267207076',
-      brokerage: 'entry.515934773',
-      city: 'entry.545188928',
-      phone: 'entry.142743080',
-      interest: 'entry.1970583669',
-      notes: 'entry.347175069',
-    },
     interests: ['Strategy Session', 'Speaking/Training'],
   },
   socials: [

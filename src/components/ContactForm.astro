@@ -1,37 +1,37 @@
 ---
 import { site } from '../data/site';
 const { prefix = 'cf' } = Astro.props;
-const { action, entries, interests, formspree, alsoGoogleSheet } = site.form;
+const { interests, formspree } = site.form;
 const instagram = site.socials.find((x) => x.icon === 'instagram')!;
 const igHandle = '@' + instagram.url.split('/').filter(Boolean).pop();
 ---
 <div class="cform-wrap">
-  <form class="cform" data-connect-form data-action={action} data-formspree={formspree} data-google={alsoGoogleSheet ? "1" : ""}>
+  <form class="cform" data-connect-form data-formspree={formspree}>
     <p class="cform-intro">Please share a few details below and I’ll respond right away.</p>
 
     <label for={`${prefix}-name`}>Name <span class="req" aria-hidden="true">*</span></label>
-    <input id={`${prefix}-name`} type="text" autocomplete="name" required data-entry={entries.name} data-key="name" />
+    <input id={`${prefix}-name`} type="text" autocomplete="name" required data-key="name" />
 
     <label for={`${prefix}-brokerage`}>Brokerage <span class="req" aria-hidden="true">*</span></label>
-    <input id={`${prefix}-brokerage`} type="text" autocomplete="organization" required data-entry={entries.brokerage} data-key="brokerage" />
+    <input id={`${prefix}-brokerage`} type="text" autocomplete="organization" required data-key="brokerage" />
 
     <label for={`${prefix}-city`}>City <span class="req" aria-hidden="true">*</span></label>
-    <input id={`${prefix}-city`} type="text" autocomplete="address-level2" required data-entry={entries.city} data-key="city" />
+    <input id={`${prefix}-city`} type="text" autocomplete="address-level2" required data-key="city" />
 
     <label for={`${prefix}-phone`}>Phone <span class="req" aria-hidden="true">*</span></label>
-    <input id={`${prefix}-phone`} type="tel" autocomplete="tel" inputmode="tel" required data-entry={entries.phone} data-key="phone" />
+    <input id={`${prefix}-phone`} type="tel" autocomplete="tel" inputmode="tel" required data-key="phone" />
 
     <fieldset>
       <legend>What’s your interest? <span class="req" aria-hidden="true">*</span></legend>
       {interests.map((label, i) => (
-        <label class="choice"><input type="radio" name={`${prefix}-interest`} value={label} required={i === 0} data-entry={entries.interest} /> <span>{label}</span></label>
+        <label class="choice"><input type="radio" name={`${prefix}-interest`} value={label} required={i === 0} /> <span>{label}</span></label>
       ))}
-      <label class="choice"><input type="radio" name={`${prefix}-interest`} value="__other_option__" data-entry={entries.interest} /> <span>Other</span></label>
+      <label class="choice"><input type="radio" name={`${prefix}-interest`} value="other" /> <span>Other</span></label>
       <input class="other-text" type="text" data-other-text hidden placeholder="Tell me more" aria-label="Other interest" />
     </fieldset>
 
     <label for={`${prefix}-notes`}>Anything else I should know before we connect?</label>
-    <textarea id={`${prefix}-notes`} rows="4" data-entry={entries.notes} data-key="notes"></textarea>
+    <textarea id={`${prefix}-notes`} rows="4" data-key="notes"></textarea>
 
     <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
 
@@ -55,13 +55,13 @@ const igHandle = '@' + instagram.url.split('/').filter(Boolean).pop();
     const send = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
 
     radios.forEach((r) => r.addEventListener('change', () => {
-      const isOther = form.querySelector<HTMLInputElement>('input[type=radio]:checked')?.value === '__other_option__';
+      const isOther = form.querySelector<HTMLInputElement>('input[type=radio]:checked')?.value === 'other';
       other.hidden = !isOther; other.required = isOther;
       if (isOther) other.focus(); else other.value = '';
     }));
 
     const showThanks = () => {
-      const first = (form.querySelector<HTMLInputElement>('[data-entry]')!.value || '').trim().split(/\s+/)[0];
+      const first = (form.querySelector<HTMLInputElement>('[data-key]')!.value || '').trim().split(/\s+/)[0];
       thanks.querySelector('[data-thanks-name]')!.textContent = first ? `, ${first}` : '';
       form.hidden = true; thanks.hidden = false; thanks.focus();
     };
@@ -71,22 +71,11 @@ const igHandle = '@' + instagram.url.split('/').filter(Boolean).pop();
       const trap = form.querySelector<HTMLInputElement>('input[name=website]')!;
       if (trap.value || Date.now() - loadedAt < 2500) { showThanks(); return; } // looks like a bot: pretend success, send nothing
       const picked = form.querySelector<HTMLInputElement>('input[type=radio]:checked')!;
-      const isOther = picked.value === '__other_option__';
+      const isOther = picked.value === 'other';
       const data: Record<string, string> = {};
       form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-key]').forEach((el) => { data[el.dataset.key!] = el.value.trim(); });
       data.interest = isOther ? `Other: ${other.value.trim()}` : picked.value;
 
-      const toGoogle = () => {
-        const body = new URLSearchParams({ fvv: '1', pageHistory: '0' });
-        form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-entry]').forEach((el) => {
-          if (el instanceof HTMLInputElement && el.type === 'radio') return;
-          body.set(el.dataset.entry!, el.value.trim());
-        });
-        const key = picked.dataset.entry!;
-        body.set(key, picked.value);
-        if (isOther) body.set(`${key}.other_option_response`, other.value.trim());
-        return fetch(form.dataset.action!, { method: 'POST', mode: 'no-cors', body });
-      };
       const toFormspree = async () => {
         const res = await fetch(form.dataset.formspree!, {
           method: 'POST',
@@ -98,12 +87,7 @@ const igHandle = '@' + instagram.url.split('/').filter(Boolean).pop();
 
       send.disabled = true; send.textContent = 'Sending…'; status.textContent = '';
       try {
-        if (form.dataset.formspree) {
-          await toFormspree();
-          if (form.dataset.google) toGoogle().catch(() => {}); // spreadsheet copy is best-effort
-        } else {
-          await toGoogle();
-        }
+        await toFormspree();
         showThanks();
       } catch {
         status.textContent = 'Something went wrong. Please try again, or book a time on my calendar instead.';
