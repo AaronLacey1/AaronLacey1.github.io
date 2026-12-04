@@ -1,0 +1,46 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+const ig = site.socials.find((x) => x.icon === 'instagram')!;
+const handle = '@' + ig.url.split('/').filter(Boolean).pop();
+---
+<div class="igfeed" data-feed={site.instagramFeed} data-count={site.instagramPostCount}>
+  <div class="igfeed-head">
+    <h3>Latest on Instagram</h3>
+    <a class="btn small ghost" href={ig.url} target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={18} />&nbsp;Follow {handle}</a>
+  </div>
+  <ul class="igfeed-grid" data-grid aria-live="polite">
+    {Array.from({ length: site.instagramPostCount }).map(() => <li class="skeleton" aria-hidden="true"></li>)}
+  </ul>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.igfeed');
+  if (root) {
+    const grid = root.querySelector<HTMLUListElement>('[data-grid]')!;
+    const limit = Number(root.dataset.count) || 6;
+    const ok = (u: unknown, prefix: string) => typeof u === 'string' && u.startsWith(prefix);
+    const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    fetch(root.dataset.feed!)
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((feed) => {
+        const posts = (feed.posts || [])
+          .filter((p: any) => ok(p.permalink, 'https://www.instagram.com/') && ok(p.sizes?.medium?.mediaUrl, 'https://'))
+          .slice(0, limit);
+        if (!posts.length) throw new Error('empty');
+        grid.replaceChildren(...posts.map((p: any) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = p.permalink; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          const kind = p.mediaType === 'VIDEO' ? 'Instagram video' : 'Instagram post';
+          a.setAttribute('aria-label', `${kind} from ${fmt(p.timestamp)}, opens on Instagram`);
+          if (p.mediaType === 'VIDEO') a.classList.add('video');
+          const img = document.createElement('img');
+          img.src = p.sizes.medium.mediaUrl; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+          img.width = p.sizes.medium.width; img.height = p.sizes.medium.height;
+          a.append(img); li.append(a); return li;
+        }));
+      })
+      .catch(() => { root.querySelector('.igfeed-grid')?.remove(); }); // on any failure, just keep the Follow button
+  }
+</script>

@@ -19,6 +19,9 @@ export const site = {
     formspree: 'https://formspree.io/f/xdeznjzp',
     interests: ['Strategy Session', 'Speaking/Training'],
   },
+  // Latest Instagram posts, kept up to date automatically by Behold (behold.so).
+  instagramFeed: 'https://feeds.behold.so/E00TkUbLoL6hzGvTpHRL',
+  instagramPostCount: 6,
   socials: [
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/aaronlacey/', icon: 'linkedin' },
     { name: 'Instagram', url: 'https://www.instagram.com/aaronzonan', icon: 'instagram' },

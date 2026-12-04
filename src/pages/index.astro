@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import InstagramFeed from '../components/InstagramFeed.astro';
 import { Image } from 'astro:assets';
 import headshot from '../assets/aaron-lacey.jpg';
 import { site } from '../data/site';
@@ -50,6 +51,7 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
     <div class="socials">
       {site.socials.map((s) => <a href={s.url} rel="me noopener noreferrer" target="_blank"><Icon name={s.icon} size={20} /> {s.name}</a>)}
     </div>
+    <InstagramFeed />
   </section>
 
   <section id="blog-latest">
