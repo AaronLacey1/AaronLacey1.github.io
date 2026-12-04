@@ -12,8 +12,8 @@ export const site = {
     'I’m a teacher at heart. I believe the best growth comes from clarity first, then simple systems, then consistent action.',
   ],
   calendly: 'https://calendly.com/aaronlacey',
-  // Where the "Connect" buttons go. Placeholder until the real Jotform link is ready.
-  connect: 'https://www.jotform.com',
+  // Where the "Connect" buttons go (Google Form).
+  connect: 'https://forms.gle/DfKadTShGG1Arf3aA',
   email: 'calendly@aaronlacey.com',
   socials: [
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/aaronlacey/', icon: 'linkedin' },
