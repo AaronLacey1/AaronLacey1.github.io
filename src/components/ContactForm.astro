@@ -12,6 +12,9 @@ const igHandle = '@' + instagram.url.split('/').filter(Boolean).pop();
     <label for={`${prefix}-name`}>Name <span class="req" aria-hidden="true">*</span></label>
     <input id={`${prefix}-name`} type="text" autocomplete="name" required data-key="name" />
 
+    <label for={`${prefix}-email`}>Email <span class="req" aria-hidden="true">*</span></label>
+    <input id={`${prefix}-email`} type="email" autocomplete="email" inputmode="email" required data-key="email" />
+
     <label for={`${prefix}-brokerage`}>Brokerage <span class="req" aria-hidden="true">*</span></label>
     <input id={`${prefix}-brokerage`} type="text" autocomplete="organization" required data-key="brokerage" />
 

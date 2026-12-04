@@ -69,3 +69,5 @@ dialog#connect-modal::backdrop{background:rgba(20,40,30,.6);-webkit-backdrop-fil
 .cform-thanks{text-align:center;padding:32px 8px}
 .cform-thanks:focus{outline:none}
 .cform-thanks h3{font-size:1.6rem}
+
+[hidden]{display:none!important}
