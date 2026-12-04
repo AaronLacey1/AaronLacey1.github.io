@@ -16,6 +16,11 @@ export const site = {
   connect: '/connect/',
   // Submissions are sent to the Google Form below, so responses keep landing in its spreadsheet.
   form: {
+    // Paste your Formspree address here (looks like https://formspree.io/f/abcdwxyz) to switch it on.
+    // While empty, the form sends only to the Google Form spreadsheet below.
+    formspree: '',
+    // When true, each submission is also copied into the Google Form spreadsheet.
+    alsoGoogleSheet: true,
     action: 'https://docs.google.com/forms/d/e/1FAIpQLSc0bQ1X6JX5YWbp0kBKV6cS6Xw_TPipsWa9F5KEvPxO-4yCqQ/formResponse',
     entries: {
       name: 'entry.1267207076',

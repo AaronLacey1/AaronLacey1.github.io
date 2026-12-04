@@ -1,23 +1,25 @@
 ---
 import { site } from '../data/site';
 const { prefix = 'cf' } = Astro.props;
-const { action, entries, interests } = site.form;
+const { action, entries, interests, formspree, alsoGoogleSheet } = site.form;
+const instagram = site.socials.find((x) => x.icon === 'instagram')!;
+const igHandle = '@' + instagram.url.split('/').filter(Boolean).pop();
 ---
 <div class="cform-wrap">
-  <form class="cform" data-connect-form data-action={action}>
+  <form class="cform" data-connect-form data-action={action} data-formspree={formspree} data-google={alsoGoogleSheet ? "1" : ""}>
     <p class="cform-intro">Please share a few details below and I’ll respond right away.</p>
 
     <label for={`${prefix}-name`}>Name <span class="req" aria-hidden="true">*</span></label>
-    <input id={`${prefix}-name`} type="text" autocomplete="name" required data-entry={entries.name} />
+    <input id={`${prefix}-name`} type="text" autocomplete="name" required data-entry={entries.name} data-key="name" />
 
     <label for={`${prefix}-brokerage`}>Brokerage <span class="req" aria-hidden="true">*</span></label>
-    <input id={`${prefix}-brokerage`} type="text" autocomplete="organization" required data-entry={entries.brokerage} />
+    <input id={`${prefix}-brokerage`} type="text" autocomplete="organization" required data-entry={entries.brokerage} data-key="brokerage" />
 
     <label for={`${prefix}-city`}>City <span class="req" aria-hidden="true">*</span></label>
-    <input id={`${prefix}-city`} type="text" autocomplete="address-level2" required data-entry={entries.city} />
+    <input id={`${prefix}-city`} type="text" autocomplete="address-level2" required data-entry={entries.city} data-key="city" />
 
     <label for={`${prefix}-phone`}>Phone <span class="req" aria-hidden="true">*</span></label>
-    <input id={`${prefix}-phone`} type="tel" autocomplete="tel" inputmode="tel" required data-entry={entries.phone} />
+    <input id={`${prefix}-phone`} type="tel" autocomplete="tel" inputmode="tel" required data-entry={entries.phone} data-key="phone" />
 
     <fieldset>
       <legend>What’s your interest? <span class="req" aria-hidden="true">*</span></legend>
@@ -29,7 +31,7 @@ const { action, entries, interests } = site.form;
     </fieldset>
 
     <label for={`${prefix}-notes`}>Anything else I should know before we connect?</label>
-    <textarea id={`${prefix}-notes`} rows="4" data-entry={entries.notes}></textarea>
+    <textarea id={`${prefix}-notes`} rows="4" data-entry={entries.notes} data-key="notes"></textarea>
 
     <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
 
@@ -39,7 +41,7 @@ const { action, entries, interests } = site.form;
   </form>
   <div class="cform-thanks" data-thanks hidden tabindex="-1">
     <h3>Thank you<span data-thanks-name></span>!</h3>
-    <p>Your message is in. I’ll be in touch soon. In the meantime, you can <a href={site.calendly} target="_blank" rel="noopener noreferrer">grab a time on my calendar</a>.</p>
+    <p>Your message is in. I’ll be in touch soon. While you wait, come say hi on Instagram: <a href={instagram.url} target="_blank" rel="noopener noreferrer">{igHandle}</a>.</p>
   </div>
 </div>
 
@@ -68,18 +70,40 @@ const { action, entries, interests } = site.form;
       e.preventDefault();
       const trap = form.querySelector<HTMLInputElement>('input[name=website]')!;
       if (trap.value || Date.now() - loadedAt < 2500) { showThanks(); return; } // looks like a bot: pretend success, send nothing
-      const body = new URLSearchParams({ fvv: '1', pageHistory: '0' });
-      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-entry]').forEach((el) => {
-        if (el instanceof HTMLInputElement && el.type === 'radio') return;
-        body.set(el.dataset.entry!, el.value.trim());
-      });
       const picked = form.querySelector<HTMLInputElement>('input[type=radio]:checked')!;
-      const key = picked.dataset.entry!;
-      body.set(key, picked.value);
-      if (picked.value === '__other_option__') body.set(`${key}.other_option_response`, other.value.trim());
+      const isOther = picked.value === '__other_option__';
+      const data: Record<string, string> = {};
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-key]').forEach((el) => { data[el.dataset.key!] = el.value.trim(); });
+      data.interest = isOther ? `Other: ${other.value.trim()}` : picked.value;
+
+      const toGoogle = () => {
+        const body = new URLSearchParams({ fvv: '1', pageHistory: '0' });
+        form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-entry]').forEach((el) => {
+          if (el instanceof HTMLInputElement && el.type === 'radio') return;
+          body.set(el.dataset.entry!, el.value.trim());
+        });
+        const key = picked.dataset.entry!;
+        body.set(key, picked.value);
+        if (isOther) body.set(`${key}.other_option_response`, other.value.trim());
+        return fetch(form.dataset.action!, { method: 'POST', mode: 'no-cors', body });
+      };
+      const toFormspree = async () => {
+        const res = await fetch(form.dataset.formspree!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...data, _subject: `New website inquiry from ${data.name}` }),
+        });
+        if (!res.ok) throw new Error('Formspree rejected the submission');
+      };
+
       send.disabled = true; send.textContent = 'Sending…'; status.textContent = '';
       try {
-        await fetch(form.dataset.action!, { method: 'POST', mode: 'no-cors', body });
+        if (form.dataset.formspree) {
+          await toFormspree();
+          if (form.dataset.google) toGoogle().catch(() => {}); // spreadsheet copy is best-effort
+        } else {
+          await toGoogle();
+        }
         showThanks();
       } catch {
         status.textContent = 'Something went wrong. Please try again, or book a time on my calendar instead.';
