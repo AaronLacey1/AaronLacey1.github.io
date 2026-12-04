@@ -17,7 +17,7 @@ export const site = {
   email: 'calendly@aaronlacey.com',
   socials: [
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/aaronlacey/', icon: 'linkedin' },
-    { name: 'Instagram', url: 'https://www.instagram.com/aaronzona', icon: 'instagram' },
+    { name: 'Instagram', url: 'https://www.instagram.com/aaronzonan', icon: 'instagram' },
     { name: 'YouTube', url: 'https://www.youtube.com/@aaronlacey', icon: 'youtube' },
     { name: 'Facebook', url: 'https://www.facebook.com/aaronlacey', icon: 'facebook' },
   ],
