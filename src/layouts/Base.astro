@@ -1,6 +1,10 @@
 ---
 import { site } from '../data/site';
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import headshot from '../assets/aaron-lacey.jpg';
+const og = await getImage({ src: headshot, width: 1200, height: 630, format: 'jpg', position: 'top' });
+const ogUrl = new URL(og.src, Astro.site).href;
 const { title, description = site.description, type = 'website', date } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role} & Speaker`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -12,6 +16,7 @@ const ld = {
   worksFor: { '@type': 'Organization', name: site.company },
   description: site.description,
   url: Astro.site?.href,
+  image: ogUrl,
   sameAs: site.socials.map((s) => s.url),
 };
 ---
@@ -29,7 +34,10 @@ const ld = {
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:alt" content="Aaron Lacey, Growth Architect" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogUrl} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,7 +52,7 @@ const ld = {
         <a href="/#about">About</a>
         <a href="/#speaking">Speaking</a>
         <a href="/blog/">Blog</a>
-        <a class="btn small" data-open-form href={site.connect} target="_blank" rel="noopener noreferrer">Connect<span class="long"> with Aaron</span></a>
+        <a class="btn small" data-open-form href={site.connect} target="_blank" rel="noopener noreferrer">Connect<span class="long">&nbsp;with Aaron</span></a>
       </nav>
     </div></header>
     <main id="main"><slot /></main>

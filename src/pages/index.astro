@@ -1,19 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import { Image } from 'astro:assets';
+import headshot from '../assets/aaron-lacey.jpg';
 import { site } from '../data/site';
 import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 ---
 <Base>
-  <div class="hero"><div class="wrap">
-    <span class="eyebrow"><Icon name="leaf" size={18} /> {site.role} · {site.company}</span>
-    <h1>{site.tagline}</h1>
-    <p class="lead">Strategy, marketing and technology, explained clearly, for agents, teams and brokers ready to grow.</p>
-    <div class="row">
-      <a class="btn" data-open-form href={site.connect} target="_blank" rel="noopener noreferrer"><Icon name="mail" size={20} /> Connect with Aaron</a>
-      <a class="btn ghost" href="#about">About me</a>
+  <div class="hero"><div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow"><Icon name="leaf" size={18} /> {site.role} · {site.company}</span>
+      <h1>{site.tagline}</h1>
+      <p class="lead">Strategy, marketing and technology, explained clearly, for agents, teams and brokers ready to grow.</p>
+      <div class="row">
+        <a class="btn" data-open-form href={site.connect} target="_blank" rel="noopener noreferrer"><Icon name="mail" size={20} /> Connect with Aaron</a>
+        <a class="btn ghost" href="#about">About me</a>
+      </div>
     </div>
+    <Image class="headshot" src={headshot} alt="Aaron Lacey, Growth Architect" widths={[360, 540, 720]} sizes="(max-width: 820px) 70vw, 380px" width={720} height={720} loading="eager" fetchpriority="high" />
   </div></div>
 
   <section id="about">
