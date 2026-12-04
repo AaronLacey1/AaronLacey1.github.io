@@ -13,4 +13,4 @@ Expect short, practical posts on three things:
 - **Systems**: simple tools and routines that make follow-up automatic.
 - **Visibility**: showing up in search, on social and in AI answers.
 
-If something here sparks a question, [book a conversation](/connect/).
+If something here sparks a question, [start a conversation](/connect/).

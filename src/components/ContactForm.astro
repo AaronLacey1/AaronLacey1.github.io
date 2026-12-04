@@ -40,7 +40,7 @@ const igHandle = '@' + instagram.url.split('/').filter(Boolean).pop();
 
     <button class="btn" type="submit">Send</button>
     <p class="cform-status" role="status" aria-live="polite" data-status></p>
-    <noscript><p class="cform-status">This form needs JavaScript. You can also <a href={site.calendly}>book a time directly</a>.</p></noscript>
+    <noscript><p class="cform-status">This form needs JavaScript. You can also reach me on <a href={site.socials.find((x) => x.icon === 'linkedin')!.url}>LinkedIn</a>.</p></noscript>
   </form>
   <div class="cform-thanks" data-thanks hidden tabindex="-1">
     <h3>Thank you<span data-thanks-name></span>!</h3>
@@ -106,7 +106,7 @@ const igHandle = '@' + instagram.url.split('/').filter(Boolean).pop();
         await toFormspree();
         showThanks();
       } catch {
-        status.textContent = 'Something went wrong. Please try again, or book a time on my calendar instead.';
+        status.textContent = 'Something went wrong. Please try again in a moment, or reach out to me on LinkedIn or Instagram.';
         send.disabled = false; send.textContent = 'Send';
       }
     });

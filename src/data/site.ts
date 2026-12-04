@@ -11,7 +11,6 @@ export const site = {
     'My focus is the intersection of marketing, technology and AI: how agents get found, how they follow up, and how they turn attention into trust.',
     'I’m a teacher at heart. I believe the best growth comes from clarity first, then simple systems, then consistent action.',
   ],
-  calendly: 'https://calendly.com/aaronlacey',
   // The "Connect" buttons open the form pop-up (or this page if JavaScript is off).
   connect: '/connect/',
   form: {
