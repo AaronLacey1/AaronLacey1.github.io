@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactForm from '../components/ContactForm.astro';
+const origin = Astro.site!.origin;
+const ld = [{ '@type': 'ContactPage', '@id': `${origin}/connect/#page`, url: `${origin}/connect/`, name: 'Connect with Aaron Lacey', about: { '@id': `${origin}/#aaron` } }];
 ---
-<Base title="Connect" description="Get in touch with Aaron Lacey about a strategy session or speaking and training." noModal>
+<Base title="Connect" description="Get in touch with Aaron Lacey about a strategy session or speaking and training." noModal ld={ld}>
   <section class="wrap prose">
     <h1>Connect with Aaron</h1>
     <ContactForm prefix="page" />

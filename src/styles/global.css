@@ -87,3 +87,6 @@ dialog#connect-modal::backdrop{background:rgba(20,40,30,.6);-webkit-backdrop-fil
 .igfeed-grid .skeleton{background:linear-gradient(90deg,var(--sage-l),#f3f6f0,var(--sage-l));background-size:200% 100%;animation:sk 1.4s linear infinite}
 @keyframes sk{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.igfeed-grid .skeleton{animation:none}.igfeed-grid img{transition:none}}
+
+.h1-name{display:block;font-size:.5em;letter-spacing:.02em;color:var(--forest);margin:.5em 0 .25em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

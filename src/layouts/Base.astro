@@ -6,20 +6,26 @@ import { getImage } from 'astro:assets';
 import headshot from '../assets/aaron-lacey.jpg';
 const og = await getImage({ src: headshot, width: 1200, height: 630, format: 'jpg', position: 'top' });
 const ogUrl = new URL(og.src, Astro.site).href;
-const { title, description = site.description, type = 'website', date, noModal = false } = Astro.props;
+const { title, description = site.description, type = 'website', date, noModal = false, ld: extraLd = [] } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role} & Speaker`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ld = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.name,
-  jobTitle: site.role,
-  worksFor: { '@type': 'Organization', name: site.company },
-  description: site.description,
-  url: Astro.site?.href,
-  image: ogUrl,
-  sameAs: site.socials.map((s) => s.url),
-};
+const origin = Astro.site!.origin;
+const personId = `${origin}/#aaron`;
+const isHome = Astro.url.pathname === '/';
+const graph: any[] = [
+  { '@type': 'WebSite', '@id': `${origin}/#website`, url: `${origin}/`, name: site.name, description: site.description, inLanguage: 'en-US', publisher: { '@id': personId } },
+];
+if (isHome) {
+  graph.push({
+    '@type': 'Person', '@id': personId, name: site.name, url: `${origin}/`, jobTitle: site.role,
+    worksFor: { '@type': 'Organization', name: site.company },
+    description: site.description, image: ogUrl,
+    knowsAbout: ['Real estate marketing', 'Real estate technology', 'AI search visibility', 'Business growth strategy', 'Public speaking and training'],
+    sameAs: site.socials.map((x) => x.url),
+  });
+}
+for (const item of extraLd) graph.push(item['@type'] === 'BlogPosting' && !item.image ? { ...item, image: ogUrl } : item);
+const ld = { '@context': 'https://schema.org', '@graph': graph };
 ---
 <!doctype html>
 <html lang="en">

@@ -12,7 +12,7 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
   <div class="hero"><div class="wrap hero-grid">
     <div class="hero-text">
       <span class="eyebrow"><Icon name="leaf" size={18} /> {site.role} · {site.company}</span>
-      <h1>{site.tagline}</h1>
+      <h1><span class="h1-name">{site.name}</span><span class="vh">: </span>{site.tagline}</h1>
       <p class="lead">Strategy, marketing and technology, explained clearly, for agents, teams and brokers ready to grow.</p>
       <div class="row">
         <a class="btn" data-open-form href={site.connect}><Icon name="mail" size={20} /> Connect with Aaron</a>
