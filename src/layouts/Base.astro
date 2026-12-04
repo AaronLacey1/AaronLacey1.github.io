@@ -38,7 +38,7 @@ const ld = {
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="nav">
+    <header class="nav"><div class="nav-inner">
       <a class="brand" href="/">Aaron Lacey</a>
       <nav aria-label="Main">
         <a href="/#about">About</a>
@@ -46,7 +46,7 @@ const ld = {
         <a href="/blog/">Blog</a>
         <a class="btn small" href={site.connect}>Connect with Aaron</a>
       </nav>
-    </header>
+    </div></header>
     <main id="main"><slot /></main>
     <footer>
       <p>© {new Date().getFullYear()} {site.name}. Views are my own.</p>
