@@ -44,12 +44,44 @@ const ld = {
         <a href="/#about">About</a>
         <a href="/#speaking">Speaking</a>
         <a href="/blog/">Blog</a>
-        <a class="btn small" href={site.connect} target="_blank" rel="noopener noreferrer">Connect<span class="long"> with Aaron</span></a>
+        <a class="btn small" data-open-form href={site.connect} target="_blank" rel="noopener noreferrer">Connect<span class="long"> with Aaron</span></a>
       </nav>
     </div></header>
     <main id="main"><slot /></main>
+    <dialog id="connect-modal" aria-labelledby="connect-title" data-src={site.connectEmbed}>
+      <div class="modal-head">
+        <h2 id="connect-title">Connect with Aaron</h2>
+        <div class="modal-actions">
+          <a href={site.connect} target="_blank" rel="noopener noreferrer">Open in new tab</a>
+          <button type="button" class="modal-close" aria-label="Close" data-close-form>&times;</button>
+        </div>
+      </div>
+      <div class="modal-body"><p class="modal-loading">Loading form…</p></div>
+    </dialog>
     <footer>
       <p>© {new Date().getFullYear()} {site.name}. Views are my own.</p>
     </footer>
+    <script>
+      const dlg = document.getElementById('connect-modal');
+      if (dlg && typeof dlg.showModal === 'function') {
+        const body = dlg.querySelector('.modal-body');
+        const open = (e) => {
+          e.preventDefault();
+          if (!dlg.querySelector('iframe')) {
+            let src = dlg.dataset.src || '';
+            if (src.includes('docs.google.com/forms') && !src.includes('embedded=true')) src += (src.includes('?') ? '&' : '?') + 'embedded=true';
+            const f = document.createElement('iframe');
+            f.src = src; f.title = 'Contact form'; f.loading = 'lazy';
+            body.appendChild(f);
+          }
+          dlg.showModal();
+          document.body.style.overflow = 'hidden';
+        };
+        document.querySelectorAll('[data-open-form]').forEach((a) => a.addEventListener('click', open));
+        dlg.addEventListener('close', () => { document.body.style.overflow = ''; });
+        dlg.querySelector('[data-close-form]').addEventListener('click', () => dlg.close());
+        dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      }
+    </script>
   </body>
 </html>

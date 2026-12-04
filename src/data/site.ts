@@ -14,6 +14,9 @@ export const site = {
   calendly: 'https://calendly.com/aaronlacey',
   // Where the "Connect" buttons go (Google Form).
   connect: 'https://forms.gle/DfKadTShGG1Arf3aA',
+  // What shows inside the pop-up window. Best is the full embed address from Google Forms
+  // (Send → the <> tab → copy the src="..." link). Falls back to the link above.
+  connectEmbed: 'https://forms.gle/DfKadTShGG1Arf3aA',
   email: 'calendly@aaronlacey.com',
   socials: [
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/aaronlacey/', icon: 'linkedin' },
