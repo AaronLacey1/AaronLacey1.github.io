@@ -18,7 +18,7 @@ export const site = {
   form: {
     // Paste your Formspree address here (looks like https://formspree.io/f/abcdwxyz) to switch it on.
     // While empty, the form sends only to the Google Form spreadsheet below.
-    formspree: '',
+    formspree: 'https://formspree.io/f/xdeznjzp',
     // When true, each submission is also copied into the Google Form spreadsheet.
     alsoGoogleSheet: true,
     action: 'https://docs.google.com/forms/d/e/1FAIpQLSc0bQ1X6JX5YWbp0kBKV6cS6Xw_TPipsWa9F5KEvPxO-4yCqQ/formResponse',
