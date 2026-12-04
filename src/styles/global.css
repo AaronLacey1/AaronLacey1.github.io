@@ -55,7 +55,7 @@ dialog#connect-modal::backdrop{background:rgba(20,40,30,.6);-webkit-backdrop-fil
 .cform-intro{margin:0 0 10px}
 .cform label,.cform legend{font-weight:600;color:var(--forest);font-size:.95rem;margin-top:10px}
 .cform .req{color:var(--gold)}
-.cform input[type=text],.cform input[type=tel],.cform textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #c8d5c4;border-radius:12px;background:#fff;color:var(--ink)}
+.cform input[type=text],.cform input[type=tel],.cform input[type=email],.cform textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #c8d5c4;border-radius:12px;background:#fff;color:var(--ink)}
 .cform input:focus,.cform textarea:focus{outline:3px solid rgba(125,154,126,.45);border-color:var(--forest)}
 .cform fieldset{border:0;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:8px}
 .cform .choice{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;padding:12px 14px;border:1.5px solid #c8d5c4;border-radius:12px;background:#fff;cursor:pointer}
