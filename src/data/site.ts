@@ -12,12 +12,21 @@ export const site = {
     'I’m a teacher at heart. I believe the best growth comes from clarity first, then simple systems, then consistent action.',
   ],
   calendly: 'https://calendly.com/aaronlacey',
-  // Where the "Connect" buttons go (Google Form).
-  connect: 'https://forms.gle/DfKadTShGG1Arf3aA',
-  // What shows inside the pop-up window. Best is the full embed address from Google Forms
-  // (Send → the <> tab → copy the src="..." link). Falls back to the link above.
-  connectEmbed: 'https://forms.gle/DfKadTShGG1Arf3aA',
-  email: 'calendly@aaronlacey.com',
+  // The "Connect" buttons open the form pop-up (or this page if JavaScript is off).
+  connect: '/connect/',
+  // Submissions are sent to the Google Form below, so responses keep landing in its spreadsheet.
+  form: {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLSc0bQ1X6JX5YWbp0kBKV6cS6Xw_TPipsWa9F5KEvPxO-4yCqQ/formResponse',
+    entries: {
+      name: 'entry.1267207076',
+      brokerage: 'entry.515934773',
+      city: 'entry.545188928',
+      phone: 'entry.142743080',
+      interest: 'entry.1970583669',
+      notes: 'entry.347175069',
+    },
+    interests: ['Strategy Session', 'Speaking/Training'],
+  },
   socials: [
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/aaronlacey/', icon: 'linkedin' },
     { name: 'Instagram', url: 'https://www.instagram.com/aaronzonan', icon: 'instagram' },

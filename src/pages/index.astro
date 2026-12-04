@@ -14,7 +14,7 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
       <h1>{site.tagline}</h1>
       <p class="lead">Strategy, marketing and technology, explained clearly, for agents, teams and brokers ready to grow.</p>
       <div class="row">
-        <a class="btn" data-open-form href={site.connect} target="_blank" rel="noopener noreferrer"><Icon name="mail" size={20} /> Connect with Aaron</a>
+        <a class="btn" data-open-form href={site.connect}><Icon name="mail" size={20} /> Connect with Aaron</a>
         <a class="btn ghost" href="#about">About me</a>
       </div>
     </div>
@@ -42,7 +42,7 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
         <a class="card talk" href={t.url} target="_blank" rel="noopener noreferrer"><small>{t.type} · {t.date}</small><h3>{t.title}</h3><p>{t.event}</p></a>
       ))}
     </div>
-    <div class="row"><a class="btn ghost" style="color:#fff;border-color:#fff" data-open-form href={site.connect} target="_blank" rel="noopener noreferrer">Invite me to speak</a></div>
+    <div class="row"><a class="btn ghost" style="color:#fff;border-color:#fff" data-open-form href={site.connect}>Invite me to speak</a></div>
   </section></div>
 
   <section id="follow">
@@ -64,7 +64,7 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
     <h2>Let’s connect</h2>
     <p class="lead">The easiest way to start is a short conversation. Pick a time that works for you.</p>
     <div class="row">
-      <a class="btn" style="background:#fff;color:var(--forest)" data-open-form href={site.connect} target="_blank" rel="noopener noreferrer"><Icon name="mail" size={20} /> Connect with Aaron</a>
+      <a class="btn" style="background:#fff;color:var(--forest)" data-open-form href={site.connect}><Icon name="mail" size={20} /> Connect with Aaron</a>
       <a class="btn ghost" style="color:#fff;border-color:#fff" href={site.calendly} target="_blank" rel="noopener noreferrer"><Icon name="calendar" size={20} /> Book on Calendly</a>
     </div>
   </section></div>

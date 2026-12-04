@@ -1,0 +1,90 @@
+---
+import { site } from '../data/site';
+const { prefix = 'cf' } = Astro.props;
+const { action, entries, interests } = site.form;
+---
+<div class="cform-wrap">
+  <form class="cform" data-connect-form data-action={action}>
+    <p class="cform-intro">Please share a few details below and I’ll respond right away.</p>
+
+    <label for={`${prefix}-name`}>Name <span class="req" aria-hidden="true">*</span></label>
+    <input id={`${prefix}-name`} type="text" autocomplete="name" required data-entry={entries.name} />
+
+    <label for={`${prefix}-brokerage`}>Brokerage <span class="req" aria-hidden="true">*</span></label>
+    <input id={`${prefix}-brokerage`} type="text" autocomplete="organization" required data-entry={entries.brokerage} />
+
+    <label for={`${prefix}-city`}>City <span class="req" aria-hidden="true">*</span></label>
+    <input id={`${prefix}-city`} type="text" autocomplete="address-level2" required data-entry={entries.city} />
+
+    <label for={`${prefix}-phone`}>Phone <span class="req" aria-hidden="true">*</span></label>
+    <input id={`${prefix}-phone`} type="tel" autocomplete="tel" inputmode="tel" required data-entry={entries.phone} />
+
+    <fieldset>
+      <legend>What’s your interest? <span class="req" aria-hidden="true">*</span></legend>
+      {interests.map((label, i) => (
+        <label class="choice"><input type="radio" name={`${prefix}-interest`} value={label} required={i === 0} data-entry={entries.interest} /> <span>{label}</span></label>
+      ))}
+      <label class="choice"><input type="radio" name={`${prefix}-interest`} value="__other_option__" data-entry={entries.interest} /> <span>Other</span></label>
+      <input class="other-text" type="text" data-other-text hidden placeholder="Tell me more" aria-label="Other interest" />
+    </fieldset>
+
+    <label for={`${prefix}-notes`}>Anything else I should know before we connect?</label>
+    <textarea id={`${prefix}-notes`} rows="4" data-entry={entries.notes}></textarea>
+
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+    <button class="btn" type="submit">Send</button>
+    <p class="cform-status" role="status" aria-live="polite" data-status></p>
+    <noscript><p class="cform-status">This form needs JavaScript. You can also <a href={site.calendly}>book a time directly</a>.</p></noscript>
+  </form>
+  <div class="cform-thanks" data-thanks hidden tabindex="-1">
+    <h3>Thank you<span data-thanks-name></span>!</h3>
+    <p>Your message is in. I’ll be in touch soon. In the meantime, you can <a href={site.calendly} target="_blank" rel="noopener noreferrer">grab a time on my calendar</a>.</p>
+  </div>
+</div>
+
+<script>
+  const loadedAt = Date.now();
+  document.querySelectorAll<HTMLFormElement>('form[data-connect-form]').forEach((form) => {
+    const other = form.querySelector<HTMLInputElement>('[data-other-text]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const thanks = form.parentElement!.querySelector<HTMLElement>('[data-thanks]')!;
+    const radios = form.querySelectorAll<HTMLInputElement>('input[type=radio]');
+    const send = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+
+    radios.forEach((r) => r.addEventListener('change', () => {
+      const isOther = form.querySelector<HTMLInputElement>('input[type=radio]:checked')?.value === '__other_option__';
+      other.hidden = !isOther; other.required = isOther;
+      if (isOther) other.focus(); else other.value = '';
+    }));
+
+    const showThanks = () => {
+      const first = (form.querySelector<HTMLInputElement>('[data-entry]')!.value || '').trim().split(/\s+/)[0];
+      thanks.querySelector('[data-thanks-name]')!.textContent = first ? `, ${first}` : '';
+      form.hidden = true; thanks.hidden = false; thanks.focus();
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const trap = form.querySelector<HTMLInputElement>('input[name=website]')!;
+      if (trap.value || Date.now() - loadedAt < 2500) { showThanks(); return; } // looks like a bot: pretend success, send nothing
+      const body = new URLSearchParams({ fvv: '1', pageHistory: '0' });
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-entry]').forEach((el) => {
+        if (el instanceof HTMLInputElement && el.type === 'radio') return;
+        body.set(el.dataset.entry!, el.value.trim());
+      });
+      const picked = form.querySelector<HTMLInputElement>('input[type=radio]:checked')!;
+      const key = picked.dataset.entry!;
+      body.set(key, picked.value);
+      if (picked.value === '__other_option__') body.set(`${key}.other_option_response`, other.value.trim());
+      send.disabled = true; send.textContent = 'Sending…'; status.textContent = '';
+      try {
+        await fetch(form.dataset.action!, { method: 'POST', mode: 'no-cors', body });
+        showThanks();
+      } catch {
+        status.textContent = 'Something went wrong. Please try again, or book a time on my calendar instead.';
+        send.disabled = false; send.textContent = 'Send';
+      }
+    });
+  });
+</script>

@@ -43,12 +43,29 @@ dialog#connect-modal::backdrop{background:rgba(20,40,30,.6);-webkit-backdrop-fil
 .modal-head h2{margin:0;font-size:1.2rem}
 .modal-actions{display:flex;align-items:center;gap:14px;font-size:.9rem}
 .modal-close{border:0;background:var(--forest);color:#fff;width:36px;height:36px;border-radius:50%;font-size:1.4rem;line-height:1;cursor:pointer}
-.modal-body{position:relative;flex:1;min-height:0}
-.modal-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
-.modal-loading{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#5c6b61}
+.modal-body{flex:1;min-height:0;overflow-y:auto;padding:20px 20px 28px}
 @media(max-width:560px){dialog#connect-modal{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border-radius:0}}
 
 .hero-grid{display:grid;gap:28px;align-items:center}
 .headshot{height:auto;width:min(70vw,300px);aspect-ratio:1/1;object-fit:cover;object-position:50% 20%;border-radius:32px;border:6px solid #fff;box-shadow:0 12px 36px rgba(31,58,46,.22);justify-self:start;order:-1}
 @media(min-width:821px){.hero-grid{grid-template-columns:1.25fr .75fr;gap:48px}.headshot{width:100%;max-width:380px;justify-self:end;order:0}}
 .btn.small{gap:0}
+
+.cform{display:flex;flex-direction:column;gap:6px}
+.cform-intro{margin:0 0 10px}
+.cform label,.cform legend{font-weight:600;color:var(--forest);font-size:.95rem;margin-top:10px}
+.cform .req{color:var(--gold)}
+.cform input[type=text],.cform input[type=tel],.cform textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #c8d5c4;border-radius:12px;background:#fff;color:var(--ink)}
+.cform input:focus,.cform textarea:focus{outline:3px solid rgba(125,154,126,.45);border-color:var(--forest)}
+.cform fieldset{border:0;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:8px}
+.cform .choice{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;padding:12px 14px;border:1.5px solid #c8d5c4;border-radius:12px;background:#fff;cursor:pointer}
+.cform .choice:has(input:checked){border-color:var(--forest);background:var(--sage-l)}
+.cform .choice input{accent-color:var(--forest);width:18px;height:18px}
+.cform .other-text{margin-top:2px}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cform button.btn{margin-top:16px;border:0;font:inherit;font-weight:600;cursor:pointer;justify-content:center}
+.cform button.btn:disabled{opacity:.7;cursor:wait}
+.cform-status{margin:8px 0 0;color:#8a3b2e;min-height:1.2em}
+.cform-thanks{text-align:center;padding:32px 8px}
+.cform-thanks:focus{outline:none}
+.cform-thanks h3{font-size:1.6rem}
