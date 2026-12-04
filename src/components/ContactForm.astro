@@ -10,19 +10,19 @@ const igHandle = '@' + instagram.url.split('/').filter(Boolean).pop();
     <p class="cform-intro">Please share a few details below and I’ll respond right away.</p>
 
     <label for={`${prefix}-name`}>Name <span class="req" aria-hidden="true">*</span></label>
-    <input id={`${prefix}-name`} type="text" autocomplete="name" required data-key="name" />
+    <input id={`${prefix}-name`} type="text" autocomplete="name" required data-key="name" enterkeyhint="next" />
 
     <label for={`${prefix}-email`}>Email <span class="req" aria-hidden="true">*</span></label>
-    <input id={`${prefix}-email`} type="email" autocomplete="email" inputmode="email" required data-key="email" />
+    <input id={`${prefix}-email`} type="email" autocomplete="email" inputmode="email" required data-key="email" enterkeyhint="next" />
 
     <label for={`${prefix}-brokerage`}>Brokerage <span class="req" aria-hidden="true">*</span></label>
-    <input id={`${prefix}-brokerage`} type="text" autocomplete="organization" required data-key="brokerage" />
+    <input id={`${prefix}-brokerage`} type="text" autocomplete="organization" required data-key="brokerage" enterkeyhint="next" />
 
     <label for={`${prefix}-city`}>City <span class="req" aria-hidden="true">*</span></label>
-    <input id={`${prefix}-city`} type="text" autocomplete="address-level2" required data-key="city" />
+    <input id={`${prefix}-city`} type="text" autocomplete="address-level2" required data-key="city" enterkeyhint="next" />
 
     <label for={`${prefix}-phone`}>Phone <span class="req" aria-hidden="true">*</span></label>
-    <input id={`${prefix}-phone`} type="tel" autocomplete="tel" inputmode="tel" required data-key="phone" />
+    <input id={`${prefix}-phone`} type="tel" autocomplete="tel" inputmode="tel" required data-key="phone" enterkeyhint="next" />
 
     <fieldset>
       <legend>What’s your interest? <span class="req" aria-hidden="true">*</span></legend>
@@ -30,11 +30,11 @@ const igHandle = '@' + instagram.url.split('/').filter(Boolean).pop();
         <label class="choice"><input type="radio" name={`${prefix}-interest`} value={label} required={i === 0} /> <span>{label}</span></label>
       ))}
       <label class="choice"><input type="radio" name={`${prefix}-interest`} value="other" /> <span>Other</span></label>
-      <input class="other-text" type="text" data-other-text hidden placeholder="Tell me more" aria-label="Other interest" />
+      <input class="other-text" type="text" data-other-text enterkeyhint="next" hidden placeholder="Tell me more" aria-label="Other interest" />
     </fieldset>
 
     <label for={`${prefix}-notes`}>Anything else I should know before we connect?</label>
-    <textarea id={`${prefix}-notes`} rows="4" data-key="notes"></textarea>
+    <textarea id={`${prefix}-notes`} rows="4" data-key="notes" enterkeyhint="enter"></textarea>
 
     <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
 
@@ -62,6 +62,19 @@ const igHandle = '@' + instagram.url.split('/').filter(Boolean).pop();
       other.hidden = !isOther; other.required = isOther;
       if (isOther) other.focus(); else other.value = '';
     }));
+
+    // The keyboard's return key says "Next" and moves to the following field instead of submitting early.
+    const chain = ['name', 'email', 'brokerage', 'city', 'phone'];
+    form.addEventListener('keydown', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (e.key !== 'Enter' || !(t instanceof HTMLInputElement)) return;
+      const i = chain.indexOf(t.dataset.key || '');
+      let next: HTMLElement | null = null;
+      if (i >= 0 && i < chain.length - 1) next = form.querySelector(`[data-key="${chain[i + 1]}"]`);
+      else if (t.dataset.key === 'phone') next = form.querySelector('input[type=radio]:checked') || form.querySelector('input[type=radio]');
+      else if (t.hasAttribute('data-other-text')) next = form.querySelector('[data-key="notes"]');
+      if (next) { e.preventDefault(); next.focus(); }
+    });
 
     const showThanks = () => {
       const first = (form.querySelector<HTMLInputElement>('[data-key]')!.value || '').trim().split(/\s+/)[0];
